@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age-calculator</title>
+    <style>
+      /* Page background and centering */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* Main calculator card */
+.calculator {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+/* Input field styling */
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 18px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Input row for side-by-side inputs */
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input-row input {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* Button styling */
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.2s;
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+button:hover {
+    transform: scale(1.02);
+}
+
+/* Result area */
+#result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    white-space: pre-line;
+    text-align: left;
+    line-height: 1.8;
+}
+
+#result.show {
+    display: block;
+}
+
+.age-text {
+    font-size: 24px;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.error {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+}
+
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Age Calculator</h1>
+        <input type="number" id="birthYear" placeholder="Birth Year (e.g., 2000)">
+        <div class="input-row">
+            <input type="number" id="birthMonth" placeholder="Month (1-12)">
+            <input type="number" id="birthDay" placeholder="Day (1-31)">
+        </div>
+        <button id="calculateBtn" onclick="calculateAge()">Calculate Age</button>
+        <p id="result"></p>
+    </div>
+
+<script src="index.js"></script>
+</body>
+</html>
